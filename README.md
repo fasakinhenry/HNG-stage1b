@@ -146,7 +146,7 @@ vercel --prod
 ## 📌 Submission
 
 * Live URL: [https://hng-stage1b-henqsoft.vercel.app](https://hng-stage1b-henqsoft.vercel.app)
-* GitHub Repository: [https://github.com/fasakinhenry/profile-card](https://github.com/fasakinhenry/HNG-stage1b)
+* GitHub Repository: [https://github.com/fasakinhenry/HNG-stage1b](https://github.com/fasakinhenry/HNG-stage1b)
 * Deadline: April 17, 2026 — 11:59 PM
 
 > Made with ❤️ by [Fasakin Henry](https://github.com/fasakinhenry)
