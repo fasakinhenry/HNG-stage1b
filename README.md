@@ -133,13 +133,7 @@ This project follows the **Frontend Wizards Stage 1B requirements**, ensuring se
 ## 📦 Deployment
 
 ```bash
-# Netlify
-Drag and drop profile.html
-
-# GitHub Pages
-Enable Pages from repository settings
-
-# Vercel
+# Vercel - command line deployment after configuration
 vercel --prod
 ```
 
