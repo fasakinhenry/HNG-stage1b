@@ -1,4 +1,4 @@
-# 🎯 Profile.Card — Stage 1B
+# 🎯 Profile.Card - Stage 1B
 
 A fully **accessible**, **responsive**, and **testable** Profile Card built with **plain HTML, CSS, and vanilla JavaScript** — no frameworks, no build tools.
 
