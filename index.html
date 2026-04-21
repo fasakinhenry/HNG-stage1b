@@ -7,187 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
-  <style>
-/* ── Reset & tokens ─────────────────────────────────── */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-:root {
-  --ink:      #0d0d0d;
-  --paper:    #f5f2ec;
-  --card:     #ffffff;
-  --accent:   #e85d3a;
-  --accent2:  #3a7ee8;
-  --muted:    #6b6560;
-  --border:   #e0dbd3;
-  --focus:    #3a7ee8;
-  --fh: 'Syne', sans-serif;
-  --fb: 'DM Sans', sans-serif;
-  --shadow: 5px 5px 0 #0d0d0d;
-  --radius: 16px;
-  /* hobby/dislike palette */
-  --hob-bg: #e8f4fd; --hob-txt: #1a5a8a; --hob-bd: #a8d0f0;
-  --dis-bg: #fde8e2; --dis-txt: #b53317; --dis-bd: #f0a090;
-  /* social colours */
-  --tw:  #1d9bf0; --gh:  #24292f; --li:  #0a66c2; --yt: #ff0000;
-}
-
-/* ── Page shell ─────────────────────────────────────── */
-html, body { min-height: 100%; font-family: var(--fb); color: var(--ink); }
-body {
-  display: flex; flex-direction: column; align-items: center;
-  min-height: 100vh; padding: 2.5rem 1rem 3rem;
-  background: var(--paper)
-    radial-gradient(circle, #0d0d0d14 1px, transparent 1px) 0 0 / 22px 22px;
-}
-
-/* ── Page header ─────────────────────────────────────── */
-.page-header { text-align: center; margin-bottom: 2rem; }
-.page-header h1 { font-family: var(--fh); font-size: clamp(1.5rem,4vw,2.2rem); font-weight: 800; letter-spacing: -.03em; }
-.page-header h1 span { color: var(--accent); }
-.page-header p  { color: var(--muted); font-size: .85rem; margin-top: .3rem; font-weight: 300; }
-
-/* ── Card ────────────────────────────────────────────── */
-article[data-testid="test-profile-card"] {
-  background: var(--card);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  width: 100%; max-width: 700px;
-  overflow: hidden;
-  transition: box-shadow .18s, transform .18s;
-}
-article[data-testid="test-profile-card"]:hover {
-  box-shadow: 7px 7px 0 #0d0d0d;
-  transform: translateY(-2px);
-}
-
-/* ── Accent top stripe ───────────────────────────────── */
-.card-stripe {
-  height: 6px;
-  background: repeating-linear-gradient(
-    90deg, var(--accent) 0 30px, var(--ink) 30px 60px,
-    var(--accent2) 60px 90px, var(--ink) 90px 120px
-  );
-}
-
-/* ── Hero section (avatar + name block) ─────────────── */
-.card-hero {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1.5rem;
-  padding: 1.75rem 1.75rem 1.25rem;
-  align-items: start;
-}
-@media (max-width: 500px) {
-  .card-hero { grid-template-columns: 1fr; justify-items: center; text-align: center; }
-}
-
-/* Avatar */
-figure.avatar-figure { flex-shrink: 0; }
-[data-testid="test-user-avatar"] {
-  width: 96px; height: 96px;
-  border-radius: 50%;
-  border: 3px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  object-fit: cover;
-  display: block;
-}
-figcaption.avatar-caption {
-  font-size: .65rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
-  color: var(--muted); text-align: center; margin-top: .4rem;
-}
-
-/* Name + bio block */
-.name-block { display: flex; flex-direction: column; gap: .5rem; padding-top: .25rem; }
-
-.name-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-[data-testid="test-user-name"] {
-  font-family: var(--fh); font-size: clamp(1.2rem, 3vw, 1.65rem);
-  font-weight: 800; letter-spacing: -.03em; line-height: 1.1;
-}
-.name-badge {
-  font-family: var(--fh); font-size: .65rem; font-weight: 700;
-  letter-spacing: .08em; text-transform: uppercase;
-  background: var(--ink); color: #fff;
-  padding: .2rem .55rem; border-radius: 4px;
-}
-
-[data-testid="test-user-bio"] {
-  font-size: .9rem; color: var(--muted); line-height: 1.65; font-weight: 300;
-  max-width: 42ch;
-}
-@media (max-width: 500px) { [data-testid="test-user-bio"] { max-width: none; } }
-
-/* ── Epoch time ──────────────────────────────────────── */
-.time-strip {
-  display: flex; align-items: center; gap: .6rem;
-  background: var(--ink); color: var(--paper);
-  padding: .55rem 1.75rem;
-  font-family: 'Courier New', monospace; font-size: .78rem;
-  letter-spacing: .04em;
-}
-.time-label {
-  font-family: var(--fh); font-size: .65rem; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase;
-  color: #aaa9a5; white-space: nowrap;
-}
-[data-testid="test-user-time"] {
-  font-weight: 700; color: var(--accent);
-  font-size: .82rem; letter-spacing: .02em;
-}
-.time-pulse {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: var(--accent); flex-shrink: 0;
-  animation: pulse 1s ease-in-out infinite;
-}
-@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:.3;} }
-
-/* ── Body content ────────────────────────────────────── */
-.card-body { padding: 1.5rem 1.75rem 1.75rem; display: flex; flex-direction: column; gap: 1.4rem; }
-
-/* ── Social links ────────────────────────────────────── */
-.section-head {
-  font-family: var(--fh); font-size: .68rem; font-weight: 700;
-  letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
-  margin-bottom: .65rem; display: flex; align-items: center; gap: .5rem;
-}
-.section-head::after { content:''; flex: 1; height: 1px; background: var(--border); }
-
-nav[data-testid="test-user-social-links"] ul {
-  list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0;
-}
-.social-link {
-  display: inline-flex; align-items: center; gap: .45rem;
-  padding: .4rem .85rem; border-radius: 8px;
-  border: 1.5px solid var(--ink); background: var(--paper);
-  font-family: var(--fh); font-size: .72rem; font-weight: 700;
-  letter-spacing: .04em; text-transform: uppercase; text-decoration: none;
-  color: var(--ink); box-shadow: 2px 2px 0 var(--ink);
-  transition: background .14s, color .14s, transform .1s, box-shadow .1s;
-}
-.social-link:hover { background: var(--ink); color: #fff; }
-.social-link:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.social-link:active { transform: translate(2px,2px); box-shadow: none; }
-
-.social-icon { width: 14px; height: 14px; flex-shrink: 0; }
-
-/* ── Pill lists (hobbies / dislikes) ─────────────────── */
-.pill-list { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; padding: 0; }
-.pill {
-  font-size: .75rem; font-weight: 500;
-  padding: .28rem .75rem; border-radius: 999px;
-  border: 1.5px solid; font-family: var(--fb); letter-spacing: .02em;
-}
-.pill-hob { background: var(--hob-bg); color: var(--hob-txt); border-color: var(--hob-bd); }
-.pill-dis { background: var(--dis-bg); color: var(--dis-txt); border-color: var(--dis-bd); }
-
-/* two-col layout for hobbies+dislikes on wider screens */
-.lists-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-@media (max-width: 520px) { .lists-grid { grid-template-columns: 1fr; } }
-
-/* ── Divider ─────────────────────────────────────────── */
-.divider { height: 1px; background: var(--border); }
-  </style>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
@@ -199,7 +19,7 @@ nav[data-testid="test-user-social-links"] ul {
 <main>
   <article
     data-testid="test-profile-card"
-    aria-label="Profile card for Alex Rivera"
+    aria-label="Profile card for Fasakin Henry"
   >
     <!-- Decorative stripe -->
     <div class="card-stripe" aria-hidden="true"></div>
@@ -211,7 +31,7 @@ nav[data-testid="test-user-social-links"] ul {
           data-testid="test-user-avatar"
           id="user-avatar"
           src="https://api.dicebear.com/7.x/adventurer/svg?seed=FasakinHenry&backgroundColor=b6e3f4"
-          alt="Avatar of Alex Rivera, a software engineer and open-source contributor"
+          alt="Avatar of Fasakin Henry, a software engineer and open-source contributor"
           width="96"
           height="96"
         />
@@ -226,7 +46,7 @@ nav[data-testid="test-user-social-links"] ul {
           </div>
         </header>
         <p data-testid="test-user-bio">
-          Full-stack engineer obsessed with developer tooling, open-source sustainability, and making the web more accessible for everyone. Currently building things at the intersection of AI and human-computer interaction.
+          Full-stack engineer obsessed with startups, developer tooling, open-source sustainability, and making the web more accessible for everyone. Currently building things at the intersection of AI and human-computer interaction.
         </p>
       </div>
     </div>
@@ -361,13 +181,7 @@ nav[data-testid="test-user-social-links"] ul {
   </article>
 </main>
 
-<script>
-  const epochEl = document.getElementById('epoch-time');
-  function tick() {
-    epochEl.textContent = Date.now();
-  }
-  tick();
-  setInterval(tick, 1000);
-</script>
+<script src="script.js"></script>
+
 </body>
 </html>
